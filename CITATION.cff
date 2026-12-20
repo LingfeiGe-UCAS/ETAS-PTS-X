@@ -1,0 +1,8 @@
+cff-version: 1.2.0
+title: "ETAS-PTS-X"
+message: "Private research build. Confirm the author list with the repository owner before citing."
+type: software
+version: "1.0.0"
+authors:
+  - name: "ETAS-PTS-X project"
+abstract: "A catalog-based neural extension of the epidemic-type aftershock sequence model with coupled productivity, temporal and spatial corrections."
