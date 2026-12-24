@@ -1,2 +1,4 @@
 * text=auto eol=lf
 *.npz binary
+/data/**/*.csv -text
+/data/*.csv -text

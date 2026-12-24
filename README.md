@@ -1,8 +1,8 @@
 # ETAS-PTS-X 1.0.0
 
-Private research release · 20 December 2026
+Research release · 20 December 2026
 
-An ETAS-guided neural spatiotemporal point process for earthquake catalogs. This snapshot includes the five California benchmark configurations, two background options and five trained seeds (7, 42, 54, 314 and 2026) per configuration. KDE is the default. No public redistribution license has been assigned. Authorship metadata is provisional.
+An ETAS-guided neural spatiotemporal point process for earthquake catalogs. This snapshot includes the five California benchmark configurations, two background options and five trained seeds (7, 42, 54, 314 and 2026) per configuration. KDE is the default. No redistribution licence has been assigned to the model code. See [catalogue sources](data/README.md) for data terms. Authorship metadata is provisional.
 
 ## Quick start
 
@@ -12,7 +12,7 @@ Tested on Windows, Python 3.11, PyTorch 2.6.0+cu118, NVIDIA RTX 4080. The CUDA r
     python -m pip install -r requirements.txt
     python -B verify.py
 
-The verification command checks release integrity, all ten weight bundles and a tied-time feedback example. It does not require catalog files. For a benchmark run, get the matching original projected CSV from the [California benchmark archive](https://doi.org/10.5281/zenodo.25077525). Preserve original bytes and line endings. Catalogs and third-party checkpoints are excluded. Each catalog config supplies the exact file checksum and split dates. Paths in the commands below are examples. The output parent must have room for several GB of temporary arrays. Choose a fresh output directory for each run.
+The verification command checks release integrity, all ten weight bundles and a tied-time feedback example. It does not require catalog files. The five benchmark CSVs are included in [data](data/README.md). Preserve original bytes and line endings. Third-party checkpoints are excluded. Each catalog config supplies the exact file checksum and split dates. Paths in the commands below are examples. The output parent must have room for several GB of temporary arrays. Choose a fresh output directory for each run.
 
     python -B run.py replay SanJac data/SanJac_catalog.csv --output runs/replay
     python -B verify.py runs/replay/SanJac
@@ -48,5 +48,6 @@ SanJac was run end to end on 4,398 test events for this release. KDE replay yiel
 - model/ contains the staged CUDA, PyTorch and geometry code.
 - configs/ defines input signatures, data splits, feature masks and fixed hyperparameters.
 - weights/ includes ETAS fit records, C1, PTS and extension tensors only.
-- benchmarks/ contains aggregated reference metrics. No individual earthquake records are included.
+- benchmarks/ contains aggregated reference metrics. Individual earthquake records are in data/.
+- data/regional/ provides four separate research catalogues with split boundaries. The current CLI supports only the five California benchmarks.
 - SHA256SUMS covers the release files except the manifest itself.
