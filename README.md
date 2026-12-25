@@ -1,8 +1,8 @@
 # ETAS-PTS-X 1.0.0
 
-Research release · 20 December 2026
+Research release 路 20 December 2026
 
-An ETAS-guided neural spatiotemporal point process for earthquake catalogs. This snapshot includes the five California benchmark configurations, two background options and five trained seeds (7, 42, 54, 314 and 2026) per configuration. KDE is the default. No redistribution licence has been assigned to the model code. See [catalogue sources](data/README.md) for data terms. Authorship metadata is provisional.
+An ETAS-guided neural spatiotemporal point process for earthquake catalogs. This snapshot includes the five California benchmark configurations, two background options and five trained seeds (7, 42, 54, 314 and 2026) per configuration. KDE is the default. The source code is licensed under [GPL-3.0-only](LICENSE). Authorship metadata is provisional.
 
 ## Quick start
 
@@ -67,3 +67,9 @@ SanJac was run end to end on 4,398 test events for this release. KDE replay yiel
 - benchmarks/ contains aggregated reference metrics. Individual earthquake records are in data/.
 - data/regional/ provides four separate research catalogues with split boundaries. The current CLI supports only the five California benchmarks.
 - SHA256SUMS covers the release files except the manifest itself.
+
+## License
+
+The original software in `model/`, `run.py` and `verify.py` is licensed under the [GNU General Public License, version 3 only](LICENSE) (SPDX: GPL-3.0-only).
+
+This grant covers source code only. It does not grant rights to redistribute the catalogues, trained weights or benchmark outputs. See [data sources and terms](data/README.md) for the catalogue licences and attribution. Third-party dependencies retain their own licences.

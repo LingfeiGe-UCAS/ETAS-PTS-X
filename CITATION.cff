@@ -1,7 +1,8 @@
 cff-version: 1.2.0
 title: "ETAS-PTS-X"
-message: "Private research build. Confirm the author list with the repository owner before citing."
+message: "Research software. Confirm the author list with the repository owner before citing."
 type: software
+license: GPL-3.0-only
 version: "1.0.0"
 authors:
   - name: "ETAS-PTS-X project"
