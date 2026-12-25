@@ -32,14 +32,30 @@ The historical nominal count is 779 neural coefficients plus eight ETAS paramete
 
 ## Reference results
 
+Gains in nat per event, weighted by 46,984 test scores across five overlapping catalogs. Positive values indicate lower negative log likelihood. These retrospective comparisons used previously examined data.
+
+**U** denotes a uniform background and **KDE** a kernel density background. **Benchmark U-ETAS** is the archived uniform baseline. U-ETAS and KDE-ETAS are fitted by this repository. The same KDE-ETAS fit is used in both tables.
+
+### Relative to Benchmark U-ETAS
+
+| Model | Time | Space | Joint |
+|---|---:|---:|---:|
+| Benchmark U-ETAS | 0 | 0 | 0 |
+| U-ETAS | -0.00175 | +0.00178 | +0.00002 |
+| KDE-ETAS | -0.00323 | +0.04606 | +0.04283 |
+| U-PTS-X | +0.05002 | +0.10267 | +0.15269 |
+| KDE-PTS-X | +0.05116 | +0.13504 | +0.18621 |
+
+Source: [archived comparisons](benchmarks/five_weighted.csv). U-ETAS gains are derived by subtracting the matched uniform gain below from the U-PTS-X gain above, before rounding. The archived baseline may differ in fitting period and implementation.
+
+### Triggering corrections with the background held fixed
+
 | Comparison | Time | Space | Joint |
 |---|---:|---:|---:|
-| KDE-ETAS vs archived uniform ETAS | -0.00323 | +0.04606 | +0.04283 |
-| Uniform PTS-X vs archived uniform ETAS | +0.05002 | +0.10267 | +0.15269 |
-| KDE PTS-X vs archived uniform ETAS | +0.05116 | +0.13504 | +0.18621 |
-| KDE PTS-X vs local KDE-ETAS | +0.05439 | +0.08899 | +0.14338 |
+| U-PTS-X vs U-ETAS | +0.05177 | +0.10089 | +0.15266 |
+| KDE-PTS-X vs KDE-ETAS | +0.05439 | +0.08899 | +0.14338 |
 
-Values are gains in nat per event across 46,984 test scores. Positive means lower NLL. Catalogs overlap. These are developmental comparisons with previously examined data. They do not establish independent prospective performance. The archived ETAS baseline may differ in fitting period and implementation. The CLI reports improvements against the local ETAS of the same background. See benchmarks/local_reference.csv for those checks and five_weighted.csv for the archive comparison.
+The CLI reports these same-background gains. See [per-catalog scores](benchmarks/local_reference.csv). Components are rounded independently.
 
 SanJac was run end to end on 4,398 test events for this release. KDE replay yielded +0.165396 and uniform retraining +0.176597 against their respective local baselines. The other four catalogs were checked against saved weights and archived score arrays, without a fresh full training run. Hardware and solver differences can affect reproduction.
 
